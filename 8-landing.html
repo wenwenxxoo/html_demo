@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>产品落地页</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        nav { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); position: fixed; top: 0; left: 0; right: 0; padding: 20px; z-index: 100; box-shadow: 0 2px 20px rgba(0,0,0,0.05); }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: #2c3e50; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { text-decoration: none; color: #666; transition: color 0.3s; }
+        .nav-links a:hover { color: #667eea; }
+        .hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 150px 20px 100px; text-align: center; color: white; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 20px; }
+        .hero p { font-size: 1.3rem; opacity: 0.9; max-width: 600px; margin: 0 auto 40px; }
+        .hero-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .btn { padding: 15px 40px; border-radius: 10px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; border: none; }
+        .btn-primary { background: white; color: #667eea; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .btn-secondary { background: transparent; color: white; border: 2px solid white; }
+        .btn-secondary:hover { background: white; color: #667eea; }
+        .features { max-width: 1200px; margin: 80px auto; padding: 0 20px; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.5rem; color: #2c3e50; margin-bottom: 15px; }
+        .section-title p { color: #666; font-size: 1.1rem; }
+        .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .feature-card { text-align: center; padding: 40px; background: white; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); transition: all 0.3s; }
+        .feature-card:hover { transform: translateY(-10px); }
+        .feature-icon { width: 80px; height: 80px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 2.5rem; margin: 0 auto 20px; }
+        .feature-card h3 { color: #2c3e50; margin-bottom: 15px; font-size: 1.3rem; }
+        .feature-card p { color: #666; line-height: 1.6; }
+        .stats { background: #f8f9fa; padding: 80px 20px; }
+        .stats-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; text-align: center; }
+        .stat-item .value { font-size: 3.5rem; font-weight: bold; color: #667eea; margin-bottom: 10px; }
+        .stat-item .label { color: #666; font-size: 1.1rem; }
+        .testimonials { max-width: 1200px; margin: 80px auto; padding: 0 20px; }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .testimonial-card { background: white; border-radius: 16px; padding: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        .testimonial-content { color: #666; line-height: 1.6; margin-bottom: 20px; }
+        .author { display: flex; align-items: center; gap: 15px; }
+        .author-avatar { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .author-info h4 { color: #2c3e50; }
+        .author-info p { color: #666; font-size: 0.9rem; }
+        .cta { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); padding: 80px 20px; text-align: center; color: white; }
+        .cta h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .cta p { font-size: 1.2rem; opacity: 0.9; margin-bottom: 40px; }
+        footer { background: #2c3e50; color: white; padding: 40px 20px; }
+        .footer-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+        .footer-section h4 { margin-bottom: 20px; }
+        .footer-section ul { list-style: none; }
+        .footer-section li { margin-bottom: 10px; }
+        .footer-section a { color: rgba(255,255,255,0.7); text-decoration: none; }
+        .footer-section a:hover { color: white; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">ProductX</div>
+            <div class="nav-links">
+                <a href="#features">功能</a>
+                <a href="#stats">数据</a>
+                <a href="#testimonials">评价</a>
+                <a href="#contact">联系</a>
+            </div>
+        </div>
+    </nav>
+    <div class="hero">
+        <h1>改变您的工作方式</h1>
+        <p>一款强大的工具，让您的工作效率提升10倍。简单、高效、智能。</p>
+        <div class="hero-buttons">
+            <button class="btn btn-primary">免费试用</button>
+            <button class="btn btn-secondary">了解更多</button>
+        </div>
+    </div>
+    <div class="features" id="features">
+        <div class="section-title">
+            <h2>为什么选择我们</h2>
+            <p>我们提供最优质的服务和最先进的技术</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>极速体验</h3>
+                <p>毫秒级响应，流畅的用户体验，让您的工作更加高效。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>安全可靠</h3>
+                <p>企业级安全保障，数据加密存储，让您放心使用。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>多端同步</h3>
+                <p>支持各种设备，随时随地访问您的数据。</p>
+            </div>
+        </div>
+    </div>
+    <div class="stats" id="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="value">100K+</div>
+                <div class="label">活跃用户</div>
+            </div>
+            <div class="stat-item">
+                <div class="value">99.9%</div>
+                <div class="label">服务可用性</div>
+            </div>
+            <div class="stat-item">
+                <div class="value">500+</div>
+                <div class="label">企业客户</div>
+            </div>
+            <div class="stat-item">
+                <div class="value">24/7</div>
+                <div class="label">技术支持</div>
+            </div>
+        </div>
+    </div>
+    <div class="testimonials" id="testimonials">
+        <div class="section-title">
+            <h2>用户评价</h2>
+            <p>听听我们的用户怎么说</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-content">"这款工具彻底改变了我们团队的工作方式，效率提升了不止一倍！"</p>
+                <div class="author">
+                    <div class="author-avatar"></div>
+                    <div class="author-info">
+                        <h4>张伟</h4>
+                        <p>产品经理 @ 某科技公司</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-content">"界面简洁，功能强大，客服响应也非常及时。强烈推荐！"</p>
+                <div class="author">
+                    <div class="author-avatar"></div>
+                    <div class="author-info">
+                        <h4>李娜</h4>
+                        <p>创业者</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-content">"从试用版开始就爱上了，现在已经是付费用户一年了。"</p>
+                <div class="author">
+                    <div class="author-avatar"></div>
+                    <div class="author-info">
+                        <h4>王强</h4>
+                        <p>技术总监 @ 互联网公司</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="cta" id="contact">
+        <h2>准备好开始了吗？</h2>
+        <p>立即加入10万+用户的行列，开启高效工作之旅</p>
+        <button class="btn btn-primary">免费开始</button>
+    </div>
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>产品</h4>
+                <ul>
+                    <li><a href="#">功能介绍</a></li>
+                    <li><a href="#">定价方案</a></li>
+                    <li><a href="#">更新日志</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>公司</h4>
+                <ul>
+                    <li><a href="#">关于我们</a></li>
+                    <li><a href="#">加入我们</a></li>
+                    <li><a href="#">联系方式</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>资源</h4>
+                <ul>
+                    <li><a href="#">帮助中心</a></li>
+                    <li><a href="#">API文档</a></li>
+                    <li><a href="#">博客</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>法律</h4>
+                <ul>
+                    <li><a href="#">隐私政策</a></li>
+                    <li><a href="#">服务条款</a></li>
+                    <li><a href="#">安全说明</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

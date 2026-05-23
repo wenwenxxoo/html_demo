@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>常见问题</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f8f9fa; }
+        .hero { background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%); padding: 80px 20px; text-align: center; color: white; }
+        .hero h1 { font-size: 3rem; margin-bottom: 15px; }
+        .hero p { font-size: 1.2rem; opacity: 0.9; max-width: 600px; margin: 0 auto; }
+        .faq-container { max-width: 900px; margin: 60px auto; padding: 0 20px; }
+        .search-box { width: 100%; padding: 18px 25px; font-size: 1.1rem; border: 2px solid #e0e0e0; border-radius: 12px; background: white; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 40px; }
+        .search-box:focus { outline: none; border-color: #0083b0; }
+        .categories { display: flex; gap: 15px; margin-bottom: 40px; overflow-x: auto; padding-bottom: 10px; }
+        .category-btn { padding: 12px 25px; border-radius: 25px; border: 2px solid #e0e0e0; background: white; cursor: pointer; transition: all 0.3s; white-space: nowrap; }
+        .category-btn:hover, .category-btn.active { border-color: #0083b0; background: #0083b0; color: white; }
+        .faq-item { background: white; border-radius: 16px; margin-bottom: 20px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.05); transition: all 0.3s; }
+        .faq-item:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
+        .faq-question { padding: 25px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: #2c3e50; font-size: 1.1rem; }
+        .faq-question:hover { background: #f8f9fa; }
+        .faq-question .icon { width: 35px; height: 35px; background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.9rem; transition: transform 0.3s; }
+        .faq-question.open .icon { transform: rotate(45deg); }
+        .faq-answer { padding: 0 25px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; color: #666; line-height: 1.8; }
+        .faq-answer.open { padding: 0 25px 25px; max-height: 500px; }
+        .help-section { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: white; padding: 60px 20px; text-align: center; margin-top: 60px; }
+        .help-section h2 { font-size: 2rem; margin-bottom: 15px; }
+        .help-section p { opacity: 0.9; margin-bottom: 30px; }
+        .help-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .btn { padding: 15px 35px; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; border: none; }
+        .btn-primary { background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,131,176,0.4); }
+        .btn-secondary { background: transparent; color: white; border: 2px solid white; }
+        .btn-secondary:hover { background: white; color: #1a1a2e; }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>常见问题</h1>
+        <p>找到您需要的答案，解决您的疑问</p>
+    </div>
+    <div class="faq-container">
+        <input type="text" class="search-box" placeholder="搜索问题...">
+        <div class="categories">
+            <button class="category-btn active">全部</button>
+            <button class="category-btn">账户相关</button>
+            <button class="category-btn">支付问题</button>
+            <button class="category-btn">产品功能</button>
+            <button class="category-btn">技术支持</button>
+            <button class="category-btn">退款政策</button>
+        </div>
+        <div class="faq-list">
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>如何创建账户？</span>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">创建账户非常简单。点击页面右上角的"注册"按钮，填写您的邮箱地址、设置密码，然后按照提示完成验证即可。您也可以使用第三方账号快速登录。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>支持哪些支付方式？</span>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">我们支持多种支付方式，包括支付宝、微信支付、银行卡、PayPal等。您可以在账户设置中查看和管理您的支付方式。所有支付都经过加密处理，确保您的资金安全。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>如何取消订阅？</span>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">您可以随时取消订阅。登录您的账户，进入"订阅管理"页面，点击"取消订阅"按钮即可。取消后，您的服务将在当前计费周期结束时停止。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>数据是否安全？</span>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">是的，我们非常重视数据安全。所有数据都经过加密存储，并采用多重安全措施保护。我们定期进行安全审计，确保符合行业安全标准。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>如何联系客服？</span>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">您可以通过多种方式联系我们的客服团队：在线客服、发送邮件或拨打客服热线。我们承诺在24小时内回复您的问题。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>是否提供免费试用？</span>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">是的，我们提供7天免费试用。在试用期间，您可以体验全部功能，无需绑定支付方式。试用结束后，您可以选择升级为付费用户或继续使用免费版。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>支持多设备同步吗？</span>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">支持！您的数据会自动同步到所有已登录的设备上。无论是手机、平板还是电脑，只要登录同一个账户，都可以访问您的所有数据。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>如何申请退款？</span>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">如果您对服务不满意，可以在购买后7天内申请全额退款。请发送邮件至refund@example.com，提供您的订单号和退款原因，我们会在3-5个工作日内处理。</div>
+            </div>
+        </div>
+    </div>
+    <div class="help-section">
+        <h2>没有找到答案？</h2>
+        <p>我们的客服团队随时准备帮助您</p>
+        <div class="help-buttons">
+            <button class="btn btn-primary">联系客服</button>
+            <button class="btn btn-secondary">提交反馈</button>
+        </div>
+    </div>
+    <script>
+        document.querySelectorAll('.faq-question').forEach(item => {
+            item.addEventListener('click', () => {
+                item.classList.toggle('open');
+                item.nextElementSibling.classList.toggle('open');
+            });
+        });
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

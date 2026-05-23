@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片画廊</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1a1a2e; }
+        header { padding: 40px 20px; text-align: center; color: white; }
+        header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        header p { color: rgba(255,255,255,0.7); font-size: 1.1rem; }
+        .filter-bar { display: flex; justify-content: center; gap: 15px; margin-bottom: 40px; padding: 0 20px; flex-wrap: wrap; }
+        .filter-btn { padding: 10px 25px; border-radius: 25px; border: none; cursor: pointer; font-size: 0.95rem; transition: all 0.3s; background: rgba(255,255,255,0.1); color: white; }
+        .filter-btn:hover, .filter-btn.active { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .gallery-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .gallery-item { position: relative; border-radius: 16px; overflow: hidden; cursor: pointer; aspect-ratio: 4/3; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; opacity: 0; transition: opacity 0.3s; }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-title { color: white; font-size: 1.2rem; margin-bottom: 5px; }
+        .gallery-category { color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+        .modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.9); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
+        .modal.active { display: flex; }
+        .modal-content { max-width: 90%; max-height: 90%; }
+        .modal-content img { max-width: 100%; max-height: 80vh; border-radius: 12px; }
+        .modal-info { text-align: center; color: white; margin-top: 20px; }
+        .modal-title { font-size: 1.5rem; margin-bottom: 5px; }
+        .modal-category { color: rgba(255,255,255,0.7); }
+        .close-btn { position: absolute; top: 20px; right: 20px; width: 50px; height: 50px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; cursor: pointer; transition: all 0.3s; }
+        .close-btn:hover { background: rgba(255,255,255,0.3); }
+        .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 50px; height: 50px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; cursor: pointer; transition: all 0.3s; }
+        .nav-btn:hover { background: rgba(255,255,255,0.3); }
+        .nav-btn.prev { left: 20px; }
+        .nav-btn.next { right: 20px; }
+        footer { text-align: center; padding: 40px 20px; color: rgba(255,255,255,0.5); }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>视觉画廊</h1>
+        <p>探索美丽的视觉世界</p>
+    </header>
+    <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="nature">自然风景</button>
+        <button class="filter-btn" data-filter="city">城市建筑</button>
+        <button class="filter-btn" data-filter="people">人物肖像</button>
+        <button class="filter-btn" data-filter="abstract">抽象艺术</button>
+    </div>
+    <div class="gallery-container">
+        <div class="gallery-grid">
+            <div class="gallery-item" data-category="nature">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=beautiful%20mountain%20landscape%20sunset%20nature&image_size=landscape_4_3" alt="Mountain">
+                <div class="gallery-overlay">
+                    <div class="gallery-title">山川日落</div>
+                    <div class="gallery-category">自然风景</div>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="city">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20city%20skyline%20night%20architecture&image_size=landscape_4_3" alt="City">
+                <div class="gallery-overlay">
+                    <div class="gallery-title">都市夜景</div>
+                    <div class="gallery-category">城市建筑</div>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="people">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=professional%20portrait%20photography%20studio%20lighting&image_size=landscape_4_3" alt="Portrait">
+                <div class="gallery-overlay">
+                    <div class="gallery-title">人物肖像</div>
+                    <div class="gallery-category">人物肖像</div>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="abstract">
+                <img src="https://trae-api-cn.mchost.guru

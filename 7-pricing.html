@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>定价方案</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f7fa; }
+        .hero { text-align: center; padding: 80px 20px; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: white; }
+        .hero h1 { font-size: 3rem; margin-bottom: 15px; }
+        .hero p { font-size: 1.2rem; opacity: 0.9; max-width: 600px; margin: 0 auto; }
+        .pricing-container { max-width: 1200px; margin: -60px auto 40px; padding: 0 20px; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .pricing-card { background: white; border-radius: 20px; padding: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); position: relative; }
+        .pricing-card.popular { border: 3px solid #667eea; transform: scale(1.05); }
+        .popular-badge { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 8px 25px; border-radius: 20px; font-size: 0.9rem; font-weight: 600; }
+        .pricing-card h3 { font-size: 1.5rem; color: #333; margin-bottom: 20px; }
+        .price { margin-bottom: 20px; }
+        .price span { font-size: 4rem; font-weight: bold; color: #2c3e50; }
+        .price small { color: #666; font-size: 1.1rem; }
+        .pricing-card p { color: #666; margin-bottom: 30px; line-height: 1.6; }
+        .features { list-style: none; margin-bottom: 30px; }
+        .features li { padding: 12px 0; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 10px; }
+        .features li:last-child { border-bottom: none; }
+        .features li::before { content: '✓'; color: #27ae60; font-weight: bold; }
+        .btn { width: 100%; padding: 15px; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; border: 2px solid; }
+        .btn-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-color: transparent; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(102,126,234,0.4); }
+        .btn-secondary { background: white; color: #667eea; border-color: #667eea; }
+        .btn-secondary:hover { background: #667eea; color: white; }
+        .faq-section { max-width: 800px; margin: 60px auto; padding: 0 20px; }
+        .faq-section h2 { text-align: center; color: #2c3e50; margin-bottom: 40px; font-size: 2rem; }
+        .faq-item { background: white; border-radius: 12px; margin-bottom: 20px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .faq-question { padding: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: #333; }
+        .faq-question:hover { background: #f8f9fa; }
+        .faq-answer { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height 0.3s, padding 0.3s; color: #666; }
+        .faq-answer.active { padding: 0 20px 20px; max-height: 100px; }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>选择适合您的方案</h1>
+        <p>灵活的定价方案，满足不同规模的需求</p>
+    </div>
+    <div class="pricing-container">
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>基础版</h3>
+                <div class="price">
+                    <span>¥99</span>
+                    <small>/月</small>
+                </div>
+                <p>适合个人开发者和小型项目</p>
+                <ul class="features">
+                    <li>最多 10 个项目</li>
+                    <li>1GB 存储空间</li>
+                    <li>基础分析报告</li>
+                    <li>邮件技术支持</li>
+                    <li>7天免费试用</li>
+                </ul>
+                <button class="btn btn-secondary">开始使用</button>
+            </div>
+            <div class="pricing-card popular">
+                <span class="popular-badge">最受欢迎</span>
+                <h3>专业版</h3>
+                <div class="price">
+                    <span>¥299</span>
+                    <small>/月</small>
+                </div>
+                <p>适合专业团队和中型企业</p>
+                <ul class="features">
+                    <li>无限项目数量</li>
+                    <li>50GB 存储空间</li>
+                    <li>高级分析报告</li>
+                    <li>24/7 在线支持</li>
+                    <li>API 访问权限</li>
+                    <li>团队协作功能</li>
+                </ul>
+                <button class="btn btn-primary">立即升级</button>
+            </div>
+            <div class="pricing-card">
+                <h3>企业版</h3>
+                <div class="price">
+                    <span>¥999</span>
+                    <small>/月</small>
+                </div>
+                <p>适合大型企业和定制需求</p>
+                <ul class="features">
+                    <li>无限存储空间</li>
+                    <li>专属客户经理</li>
+                    <li>定制化开发</li>
+                    <li>SLA 保障</li>
+                    <li>私有化部署</li>
+                    <li>优先技术支持</li>
+                </ul>
+                <button class="btn btn-secondary">联系销售</button>
+            </div>
+        </div>
+    </div>
+    <div class="faq-section">
+        <h2>常见问题</h2>
+        <div class="faq-item">
+            <div class="faq-question">如何取消订阅？<span>▼</span></div>
+            <div class="faq-answer">您可以随时在账户设置中取消订阅，取消后将在当前计费周期结束时生效。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">支持哪些支付方式？<span>▼</span></div>
+            <div class="faq-answer">我们支持支付宝、微信支付、银行卡和 PayPal 等多种支付方式。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">是否提供发票？<span>▼</span></div>
+            <div class="faq-answer">是的，我们为所有付费用户提供增值税发票。</div>
+        </div>
+    </div>
+    <script>
+        document.querySelectorAll('.faq-question').forEach(item => {
+            item.addEventListener('click', () => {
+                const answer = item.nextElementSibling;
+                answer.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>时间轴展示</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f7fa; }
+        .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: white; padding: 80px 20px; text-align: center; }
+        .header h1 { font-size: 3rem; margin-bottom: 15px; }
+        .header p { font-size: 1.2rem; opacity: 0.9; }
+        .timeline-container { max-width: 800px; margin: 60px auto; padding: 0 20px; }
+        .timeline { position: relative; }
+        .timeline::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, #667eea 0%, #764ba2 100%); transform: translateX(-50%); }
+        .timeline-item { position: relative; margin-bottom: 50px; }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-item.left .timeline-content { margin-right: calc(50% + 30px); }
+        .timeline-item.right .timeline-content { margin-left: calc(50% + 30px); }
+        .timeline-dot { position: absolute; left: 50%; top: 20px; width: 20px; height: 20px; background: white; border: 4px solid #667eea; border-radius: 50%; transform: translateX(-50%); z-index: 1; }
+        .timeline-content { background: white; border-radius: 16px; padding: 30px; box-shadow: 0 8px 30px rgba(0,0,0,0.1); transition: all 0.3s; }
+        .timeline-content:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+        .timeline-date { color: #667eea; font-weight: 600; font-size: 0.9rem; margin-bottom: 10px; }
+        .timeline-title { font-size: 1.5rem; color: #2c3e50; margin-bottom: 15px; }
+        .timeline-description { color: #666; line-height: 1.7; }
+        .timeline-item.right .timeline-date { text-align: right; }
+        @media (max-width: 768px) {
+            .timeline::before { left: 30px; }
+            .timeline-dot { left: 30px; }
+            .timeline-item.left .timeline-content,
+            .timeline-item.right .timeline-content { margin-left: 60px; margin-right: 0; }
+            .timeline-item.right .timeline-date { text-align: left; }
+        }
+        .milestone { text-align: center; margin-top: 80px; padding: 60px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .milestone h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .milestone p { font-size: 1.2rem; opacity: 0.9; }
+        .milestone-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 40px; }
+        .milestone-stat .number { font-size: 3rem; font-weight: bold; }
+        .milestone-stat .label { opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>发展历程</h1>
+        <p>回顾我们一路走来的重要时刻</p>
+    </div>
+    <div class="timeline-container">
+        <div class="timeline">
+            <div class="timeline-item left">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">2018年1月</div>
+                    <h3 class="timeline-title">公司成立</h3>
+                    <p class="timeline-description">在一个小小的办公室里，我们的创业旅程正式开始。最初只有3人的团队，怀揣着改变世界的梦想。</p>
+                </div>
+            </div>
+            <div class="timeline-item right">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">2018年6月</div>
+                    <h3 class="timeline-title">首款产品发布</h3>
+                    <p class="timeline-description">经过数月的努力，我们发布了第一款产品，获得了首批用户的积极反馈。</p>
+                </div>
+            </div>
+            <div class="timeline-item left">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">2019年3月</div>
+                    <h3 class="timeline-title">A轮融资</h3>
+                    <p class="timeline-description">成功获得千万元级别的A轮融资，团队规模扩大到50人，开始加速产品迭代。</p>
+                </div>
+            </div>
+            <div class="timeline-item right">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">2019年12月</div>
+                    <h3 class="timeline-title">用户突破10万</h3>
+                    <p class="timeline-description">平台注册用户突破10万大关，产品功能日臻完善，获得行业广泛认可。</p>
+                </div>
+            </div>
+            <div class="timeline-item left">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">2020年5月</div>
+                    <h3 class="timeline-title">B轮融资</h3>
+                    <p class="timeline-description">完成B轮融资，估值超过10亿元，开启国际化战略布局。</p>
+                </div>
+            </div>
+            <div class="timeline-item right">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">2021年1月</div>
+                    <h3 class="timeline-title">海外市场拓展</h3>
+                    <p class="timeline-description">正式进入东南亚市场，发布多语言版本，迈出国际化第一步。</p>
+                </div>
+            </div>
+            <div class="timeline-item left">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">2022年6月</div>
+                    <h3 class="timeline-title">用户突破100万</h3>
+                    <p class="timeline-description">用户规模突破百万，成为行业领先的平台之一，团队规模超过200人。</p>
+                </div>
+            </div>
+            <div class="timeline-item right">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">2023年至今</div>
+                    <h3 class="timeline-title">持续创新</h3>
+                    <p class="timeline-description">不断推出新功能和服务，致力于为用户创造更大价值，开启新的征程。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="milestone">
+        <h2>里程碑时刻</h2>
+        <p>感谢一路陪伴我们成长的每一位用户</p>
+        <div class="milestone-stats">
+            <div class="milestone-stat">
+                <div class="number">100万+</div>
+                <div class="label">活跃用户</div>
+            </div>
+            <div class="milestone-stat">
+                <div class="number">5年</div>
+                <div class="label">发展历程</div>
+            </div>
+            <div class="milestone-stat">
+                <div class="number">50+</div>
+                <div class="label">团队成员</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

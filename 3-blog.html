@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>技术博客</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Merriweather', Georgia, serif; background: #fafafa; }
+        nav { background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05); padding: 20px; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: #2c3e50; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { text-decoration: none; color: #666; transition: color 0.3s; }
+        .nav-links a:hover { color: #667eea; }
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 350px; gap: 40px; }
+        .main-content { background: white; border-radius: 12px; padding: 40px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        .blog-post { margin-bottom: 40px; padding-bottom: 40px; border-bottom: 1px solid #eee; }
+        .blog-post:last-child { border-bottom: none; }
+        .meta { display: flex; align-items: center; gap: 15px; color: #999; font-size: 0.9rem; margin-bottom: 15px; }
+        .meta span { display: flex; align-items: center; gap: 5px; }
+        .category-tag { background: #667eea; color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; }
+        h2 { font-size: 1.8rem; color: #2c3e50; margin-bottom: 15px; cursor: pointer; transition: color 0.3s; }
+        h2:hover { color: #667eea; }
+        .excerpt { color: #666; line-height: 1.8; margin-bottom: 20px; }
+        .read-more { color: #667eea; text-decoration: none; font-weight: 500; transition: all 0.3s; }
+        .read-more:hover { padding-left: 5px; }
+        .sidebar { background: white; border-radius: 12px; padding: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        .sidebar-title { font-size: 1.2rem; color: #2c3e50; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #667eea; }
+        .about-card { text-align: center; margin-bottom: 30px; }
+        .avatar { width: 100px; height: 100px; border-radius: 50%; margin-bottom: 15px; }
+        .author-name { font-size: 1.2rem; color: #2c3e50; margin-bottom: 10px; }
+        .author-bio { color: #666; font-size: 0.9rem; line-height: 1.6; }
+        .popular-posts { list-style: none; }
+        .popular-posts li { padding: 12px 0; border-bottom: 1px solid #eee; }
+        .popular-posts li:last-child { border-bottom: none; }
+        .popular-posts a { text-decoration: none; color: #333; transition: color 0.3s; }
+        .popular-posts a:hover { color: #667eea; }
+        .tags-list { display: flex; flex-wrap: gap: 10px; }
+        .tag-item { background: #f0f0f0; color: #666; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; cursor: pointer; transition: all 0.3s; }
+        .tag-item:hover { background: #667eea; color: white; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">TechBlog</div>
+            <div class="nav-links">
+                <a href="#">首页</a>
+                <a href="#">文章</a>
+                <a href="#">分类</a>
+                <a href="#">关于</a>
+            </div>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="main-content">
+            <div class="blog-post">
+                <div class="meta">
+                    <span>2024年1月15日</span>
+                    <span class="category-tag">前端技术</span>
+                    <span>阅读 3.2k</span>
+                </div>
+                <h2>深入理解CSS Grid布局：构建现代网页布局的利器</h2>
+                <p class="excerpt">CSS Grid是一种强大的二维布局系统，它彻底改变了我们构建网页布局的方式。本文将深入探讨Grid布局的核心概念，包括网格线、轨道、单元格等，并通过实际示例展示如何使用Grid创建复杂的响应式布局...</p>
+                <a href="#" class="read-more">阅读全文 →</a>
+            </div>
+            <div class="blog-post">
+                <div class="meta">
+                    <span>2024年1月12日</span>
+                    <span class="category-tag">JavaScript</span>
+                    <span>阅读 2.8k</span>
+                </div>
+                <h2>JavaScript异步编程：从Promise到Async/Await的演进</h2>
+                <p class="excerpt">异步编程是JavaScript的核心特性之一。本文将回顾异步编程的发展历程，从回调函数到Promise，再到现代的async/await语法，帮助你理解异步编程的本质和最佳实践...</p>
+                <a href="#" class="read-more">阅读全文 →</a>
+            </div>
+            <div class="blog-post">
+                <div class="meta">
+                    <span>2024年1月10日</span>
+                    <span class="category-tag">性能优化</span>
+                    <span>阅读 4.1k</span>
+                </div>
+                <h2>Web性能优化实战：提升页面加载速度的10个技巧</h2>
+                <p class="excerpt">页面加载速度直接影响用户体验和转化率。本文将介绍10个实用的性能优化技巧，包括资源压缩、懒加载、CDN加速等，帮助你显著提升网站性能...</p>
+                <a href="#" class="read-more">阅读全文 →</a>
+            </div>
+        </div>
+        <div class="sidebar">
+            <div class="about-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=professional%20developer%20portrait%20avatar&image_size=square" alt="Author" class="avatar">
+                <h3 class="author-name">李明</h3>
+                <p class="author-bio">全栈开发者，热爱分享技术心得。专注于Web开发、性能优化和用户体验设计。</p>
+            </div>
+            <div>
+                <h3 class="sidebar-title">热门文章</h3>
+                <ul class="popular-posts">
+                    <li><a href="#">Vue 3 Composition API完全指南</a></li>
+                    <li><a href="#">TypeScript高级类型技巧</a></li>
+                    <li><a href="#">React性能优化最佳实践</a></li>
+                    <li><a href="#">Node.js微服务架构设计</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="sidebar-title">标签云</h3>
+                <div class="tags-list">
+                    <span class="tag-item">React</span>
+                    <span class="tag-item">Vue</span>
+                    <span class="tag-item">TypeScript</span>
+                    <span class="tag-item">CSS</span>
+                    <span class="tag-item">性能</span>
+                    <span class="tag-item">Node.js</span>
+                    <span class="tag-item">Webpack</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

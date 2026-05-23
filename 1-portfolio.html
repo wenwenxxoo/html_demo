@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人作品集</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        header { text-align: center; margin-bottom: 60px; }
+        h1 { color: white; font-size: 3rem; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        p { color: rgba(255,255,255,0.9); font-size: 1.2rem; }
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2); transition: transform 0.3s, box-shadow 0.3s; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+        .card img { width: 100%; height: 200px; object-fit: cover; }
+        .card-content { padding: 20px; }
+        .card-title { font-size: 1.5rem; color: #333; margin-bottom: 10px; }
+        .card-desc { color: #666; line-height: 1.6; }
+        .tags { margin-top: 15px; display: flex; flex-wrap: wrap; gap: 8px; }
+        .tag { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>创意作品集</h1>
+            <p>探索我的设计世界</p>
+        </header>
+        <div class="gallery">
+            <div class="card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20web%20design%20interface%20with%20gradient%20colors&image_size=landscape_16_9" alt="Web Design">
+                <div class="card-content">
+                    <h3 class="card-title">现代网页设计</h3>
+                    <p class="card-desc">响应式设计，完美适配各种设备尺寸</p>
+                    <div class="tags">
+                        <span class="tag">UI/UX</span>
+                        <span class="tag">响应式</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=mobile%20app%20design%20mockup%20clean%20interface&image_size=landscape_16_9" alt="Mobile App">
+                <div class="card-content">
+                    <h3 class="card-title">移动应用界面</h3>
+                    <p class="card-desc">直观的用户体验，流畅的交互设计</p>
+                    <div class="tags">
+                        <span class="tag">APP</span>
+                        <span class="tag">iOS/Android</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=brand%20identity%20design%20logo%20corporate&image_size=landscape_16_9" alt="Brand Identity">
+                <div class="card-content">
+                    <h3 class="card-title">品牌形象设计</h3>
+                    <p class="card-desc">塑造独特的品牌视觉识别系统</p>
+                    <div class="tags">
+                        <span class="tag">Logo</span>
+                        <span class="tag">品牌</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=data%20visualization%20dashboard%20infographic&image_size=landscape_16_9" alt="Data Visualization">
+                <div class="card-content">
+                    <h3 class="card-title">数据可视化</h3>
+                    <p class="card-desc">清晰呈现数据，讲述数据故事</p>
+                    <div class="tags">
+                        <span class="tag">图表</span>
+                        <span class="tag">数据</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=e-commerce%20shopping%20website%20modern&image_size=landscape_16_9" alt="E-commerce">
+                <div class="card-content">
+                    <h3 class="card-title">电商平台设计</h3>
+                    <p class="card-desc">优化购物体验，提升转化率</p>
+                    <div class="tags">
+                        <span class="tag">电商</span>
+                        <span class="tag">购物</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=3d%20illustration%20modern%20digital%20art&image_size=landscape_16_9" alt="3D Illustration">
+                <div class="card-content">
+                    <h3 class="card-title">3D插画设计</h3>
+                    <p class="card-desc">立体视觉效果，增强品牌活力</p>
+                    <div class="tags">
+                        <span class="tag">3D</span>
+                        <span class="tag">插画</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
